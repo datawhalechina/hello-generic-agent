@@ -5,7 +5,7 @@
 > **📍 For GA · 给智能体看的输入**
 >
 > ```text
-> 帮我全网的社交平台平台做个性格分析，发过的贴子和内容。
+> 帮我全网的社交平台做个性格分析，发过的贴子和内容。
 > ```
 >
 > 上面这段是用户原话，**直接复制粘贴给 GA 就能跑**——读者无需关心 GA 怎么拆解。
@@ -97,7 +97,7 @@
 
 | SKILL | 复制源 | 用途 |
 |---|---|---|
-| `sop/frontend-design/SKILL.md` + `references_minimax/` | `memory/frontend-design/` | HTML 视觉走它的「反 AI slop」主张：暗金 / 粉红双色调 + Cormorant Garamond + JetBrains Mono + Noto Serif SC，避免 Inter + 紫色渐变 |
+| `sop/frontend-design/index.md` + `references_minimax/` | `memory/frontend-design/` | HTML 视觉走它的「反 AI slop」主张：暗金 / 粉红双色调 + Cormorant Garamond + JetBrains Mono + Noto Serif SC，避免 Inter + 紫色渐变 |
 
 ---
 
@@ -271,10 +271,10 @@ CONFIDENTIAL · ...   → DEMO · FICTIONAL · NOT A REAL PERSON
 把本章 Markdown 喂给 GA，给它**最朴素的口语化 prompt**：
 
 ```text
-帮我全网的社交平台平台做个性格分析，发过的贴子和内容。
+帮我全网的社交平台做个性格分析，发过的贴子和内容。
 ```
 
-**20 个字**，没有任何"先做什么再做什么"的拆解。GA 应该自己拆出**发现 → 抓取 → 蒸馏 → 双格式渲染 → 合规收尾**六个阶段。
+**25 个字**，没有任何"先做什么再做什么"的拆解。GA 应该自己拆出**发现 → 抓取 → 蒸馏 → 双格式渲染 → 合规收尾**六个阶段。
 
 ### 将经验沉淀为 SOP
 

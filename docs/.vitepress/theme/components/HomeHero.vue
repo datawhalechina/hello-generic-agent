@@ -10,7 +10,7 @@
           理论筑基 × 实战驱动 × 开源共建
         </p>
         <div class="hero-buttons">
-          <a class="btn-primary" :href="'/hello-generic-agent/part1/chapter1/'" >开始学习</a>
+          <a class="btn-primary" :href="withBase('/part1/chapter1/')">开始学习</a>
           <a class="btn-secondary" href="https://github.com/datawhalechina/hello-generic-agent" target="_blank">GitHub ↗</a>
         </div>
       </div>
@@ -82,10 +82,10 @@
         <a
           v-for="(ch, idx) in doubledChapters"
           :key="idx"
-          :href="'/hello-generic-agent' + ch.link"
+          :href="withBase(ch.link)"
           class="carousel-card"
         >
-          <span class="carousel-tag" :class="ch.tag === '应用篇' ? 'tag-app' : 'tag-theory'">{{ ch.tag }}</span>
+          <span class="carousel-tag" :class="'tag-' + ch.tagClass">{{ ch.tag }}</span>
           <h4 class="carousel-title">{{ ch.name }}</h4>
           <p class="carousel-desc">{{ ch.desc }}</p>
         </a>
@@ -108,7 +108,7 @@
     <div class="jump-section">
       <h2 class="section-title">快速跳转</h2>
       <div class="jump-cta-row">
-        <a class="jump-card" :href="item.external ? item.link : '/hello-generic-agent' + item.link" :target="item.external ? '_blank' : '_self'" v-for="(item, idx) in jumpLinks" :key="idx">
+        <a class="jump-card" :href="item.external ? item.link : withBase(item.link)" :target="item.external ? '_blank' : '_self'" v-for="(item, idx) in jumpLinks" :key="idx">
           <span class="jump-icon">{{ item.icon }}</span>
           <div>
             <h4>{{ item.title }}</h4>
@@ -175,18 +175,24 @@ onMounted(() => {
 
 /* ===== Carousel ===== */
 const chapters = [
-  { name: '第1章：安装与环境配置', tag: '应用篇', desc: '10 分钟搭好环境，和你的第一个 GA 说句话', link: '/part1/chapter1/' },
-  { name: '第2章：浏览器能力解锁', tag: '应用篇', desc: '装一个插件，让 GA 帮你操控浏览器', link: '/part1/chapter2/' },
-  { name: '第3章：基础使用', tag: '应用篇', desc: '熟悉界面、解锁视觉能力，掌握多轮对话技巧', link: '/part1/chapter3/' },
-  { name: '第4章：记忆与 Skill 系统', tag: '应用篇', desc: '教会 GA 一次，它就能永久记住并复用你的经验', link: '/part1/chapter4/' },
-  { name: '第5章：聊天平台接入', tag: '应用篇', desc: '接入微信/飞书/钉钉，用手机随时给 GA 下任务', link: '/part1/chapter5/' },
-  { name: '第6章：进阶功能', tag: '应用篇', desc: '自主行动、定时任务、子代理——解锁 GA 的全部潜力', link: '/part1/chapter6/' },
-  { name: '第7章：上下文信息密度', tag: '原理篇', desc: '为什么上下文越长表现越差？理解 GA 的第一性原理', link: '/part2/chapter7/' },
-  { name: '第8章：系统全貌', tag: '原理篇', desc: '鸟瞰 GenericAgent 全架构，建立你的系统地图', link: '/part2/chapter8/' },
-  { name: '第9章：最小原子工具集', tag: '原理篇', desc: '只用 9 个工具覆盖完整能力环——不要瑞士军刀，要乐高积木', link: '/part2/chapter9/' },
-  { name: '第10章：分层记忆架构', tag: '原理篇', desc: '四层记忆如何让 GA 记住更多却不爆上下文', link: '/part2/chapter10/' },
-  { name: '第11章：上下文截断与压缩', tag: '原理篇', desc: '主动管理每一轮的信息预算，50 轮对话也不崩', link: '/part2/chapter11/' },
-  { name: '第12章：自我进化', tag: '原理篇', desc: '从用完即忘到越用越强——经验蒸馏的三阶段进化路径', link: '/part2/chapter12/' },
+  { name: '第1章：安装与环境配置', tag: '应用篇', tagClass: 'app', desc: '10 分钟搭好环境，和你的第一个 GA 说句话', link: '/part1/chapter1/' },
+  { name: '第2章：浏览器能力解锁', tag: '应用篇', tagClass: 'app', desc: '装一个插件，让 GA 帮你操控浏览器', link: '/part1/chapter2/' },
+  { name: '第3章：基础使用', tag: '应用篇', tagClass: 'app', desc: '熟悉界面、解锁视觉能力，掌握多轮对话技巧', link: '/part1/chapter3/' },
+  { name: '第4章：记忆与 Skill 系统', tag: '应用篇', tagClass: 'app', desc: '教会 GA 一次，它就能永久记住并复用你的经验', link: '/part1/chapter4/' },
+  { name: '第5章：聊天平台接入', tag: '应用篇', tagClass: 'app', desc: '接入微信/飞书/钉钉，用手机随时给 GA 下任务', link: '/part1/chapter5/' },
+  { name: '第6章：进阶功能', tag: '应用篇', tagClass: 'app', desc: '自主行动、定时任务、子代理——解锁 GA 的全部潜力', link: '/part1/chapter6/' },
+  { name: '第7章：上下文信息密度', tag: '原理篇', tagClass: 'theory', desc: '为什么上下文越长表现越差？理解 GA 的第一性原理', link: '/part2/chapter7/' },
+  { name: '第8章：系统全貌', tag: '原理篇', tagClass: 'theory', desc: '鸟瞰 GenericAgent 全架构，建立你的系统地图', link: '/part2/chapter8/' },
+  { name: '第9章：最小原子工具集', tag: '原理篇', tagClass: 'theory', desc: '只用 9 个工具覆盖完整能力环——不要瑞士军刀，要乐高积木', link: '/part2/chapter9/' },
+  { name: '第10章：分层记忆架构', tag: '原理篇', tagClass: 'theory', desc: '四层记忆如何让 GA 记住更多却不爆上下文', link: '/part2/chapter10/' },
+  { name: '第11章：上下文截断与压缩', tag: '原理篇', tagClass: 'theory', desc: '主动管理每一轮的信息预算，50 轮对话也不崩', link: '/part2/chapter11/' },
+  { name: '第12章：自我进化', tag: '原理篇', tagClass: 'theory', desc: '从用完即忘到越用越强——经验蒸馏的三阶段进化路径', link: '/part2/chapter12/' },
+  { name: '第13章：涌现能力', tag: '原理篇', tagClass: 'theory', desc: '三个简单原语组合涌现出子代理、看门狗、定时任务等高级行为', link: '/part2/chapter13/' },
+  { name: 'Case 1：自动在社交软件上发消息', tag: '实战篇', tagClass: 'case', desc: '激活窗口→搜索联系人→验证会话→发送→验证结果的五步流程', link: '/part3/chapter14/' },
+  { name: 'Case 2：登录态围观热榜 + 礼貌评论', tag: '实战篇', tagClass: 'case', desc: '抓 B 站热榜首条，蒸馏总结，起草候选评论经你审稿后发出', link: '/part3/chapter15/' },
+  { name: 'Case 3：自我探寻 · 全网社交画像', tag: '实战篇', tagClass: 'case', desc: '一句"帮我做个性格分析"自动输出你的全网社交画像双产物', link: '/part3/chapter16/' },
+  { name: 'Case 4：登录态视频离线 · 飞机上看一部番', tag: '实战篇', tagClass: 'case', desc: '拿 DASH 流主备 URL 并发下载 + ffmpeg 合流，番剧离线看', link: '/part3/chapter17/' },
+  { name: 'Case 5：B站收藏夹语义分类', tag: '实战篇', tagClass: 'case', desc: '大模型语义分类收藏夹条目，批量移动，拒绝关键词硬匹配', link: '/part3/chapter18/' },
 ]
 const doubledChapters = [...chapters, ...chapters]
 const carouselTrack = ref(null)
@@ -780,6 +786,7 @@ transform: rotateY(-5deg) rotateX(2deg);
 }
 .tag-app { background: rgba(196,94,58,0.12); color: var(--accent); }
 .tag-theory { background: rgba(59,130,246,0.1); color: #3b82f6; }
+.tag-case { background: rgba(22,163,74,0.12); color: #16a34a; }
 .carousel-title {
   font-size: 1rem;
   font-weight: 700;

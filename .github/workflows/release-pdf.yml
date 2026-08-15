@@ -83,6 +83,10 @@ jobs:
             docs/part2/chapter12/index.md
             docs/part2/chapter13/index.md
             docs/part3/chapter14/index.md
+            docs/part3/chapter15/index.md
+            docs/part3/chapter16/index.md
+            docs/part3/chapter17/index.md
+            docs/part3/chapter18/index.md
           )
 
           # Create combined markdown with image path fixes
@@ -90,8 +94,8 @@ jobs:
           for f in "${CHAPTERS[@]}"; do
             dir=$(dirname "$f")
             echo "" >> combined.md
-            # Fix relative image paths
-            sed "s|images/|${dir}/images/|g" "$f" >> combined.md
+            # Fix relative image paths (images/ 用于 part1/part2，assets/ 用于 part3 案例章节)
+            sed -e "s|images/|${dir}/images/|g" -e "s|assets/|${dir}/assets/|g" "$f" >> combined.md
             echo "" >> combined.md
             echo "\\newpage" >> combined.md
           done
@@ -138,7 +142,7 @@ jobs:
             ### 内容包含
             - Part 1：应用篇（第1-6章）
             - Part 2：原理篇（第7-13章）
-            - Part 3：实战篇（Case 1）
+            - Part 3：实战篇（Case 1-5）
 
             ---
             在线阅读: https://datawhalechina.github.io/hello-generic-agent/

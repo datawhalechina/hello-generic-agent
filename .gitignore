@@ -1,4 +1,7 @@
 node_modules/
 .DS_Store
 docs/.vitepress/cache/
+docs/.vitepress/dist/
 *.bak_*
+# 本地生成的 PDF 版本（由 scripts/export-pdf.mjs 生成）
+hello-generic-agent.pdf
