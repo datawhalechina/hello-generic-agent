@@ -55,17 +55,17 @@
 | ------------------------------------------------------- | ---------------------------------------------------------- | ---- |
 | [第1章 安装与环境配置](docs/part1/chapter1/index.md)       | Python 安装、项目下载、API Key 配置、GUI 与命令行启动      | ✅   |
 | [第2章 浏览器能力解锁](docs/part1/chapter2/index.md)       | 安装 tmwd_cdp_bridge 插件，实现浏览器自动化操控            | ✅   |
-| [第3章 基础入门：第一个小时](docs/part1/chapter3/index.md) | GA 界面介绍、OCR/视觉能力、飞书CLI、文件搜索、多轮对话技巧 | ✅   |
-| [第4章 记忆与技能体系](docs/part1/chapter4/index.md)       | 四层记忆架构（L1-L4）、技能蒸馏、技能搜索与迁移            | ✅   |
-| [第5章 聊天平台集成](docs/part1/chapter5/index.md)         | 微信、飞书、钉钉、QQ、Telegram、企业微信接入指南           | ✅   |
-| [第6章 进阶技巧](docs/part1/chapter6/index.md)             | 自主行动模式、定时任务、Reflect 模式、子智能体、Plan 模式  | ✅   |
+| [第3章 基础使用：第一个小时](docs/part1/chapter3/index.md) | GA 界面介绍、OCR/视觉能力、飞书CLI、文件搜索、多轮对话技巧 | ✅   |
+| [第4章 记忆与 Skill 系统](docs/part1/chapter4/index.md)     | 四层记忆架构（L1-L4）、技能蒸馏、技能搜索与迁移            | ✅   |
+| [第5章 聊天平台接入](docs/part1/chapter5/index.md)         | 微信、飞书、钉钉、QQ、Telegram、企业微信接入指南           | ✅   |
+| [第6章 进阶功能](docs/part1/chapter6/index.md)             | 自主行动模式、定时任务、Reflect 模式、子智能体、Plan 模式  | ✅   |
 
 ### 第二部分：原理篇
 
 | 章节名                                                  | 简介                                                          | 状态 |
 | ------------------------------------------------------- | ------------------------------------------------------------- | ---- |
-| [第7章 上下文信息密度最大化](docs/part2/chapter7/index.md) | GA 的第一性原理：信息密度优先于上下文长度                     | ✅   |
-| [第8章 系统架构总览](docs/part2/chapter8/index.md)         | 统一智能体循环、双执行模式、四大机制协同                      | ✅   |
+| [第7章 上下文信息密度](docs/part2/chapter7/index.md)       | GA 的第一性原理：信息密度优先于上下文长度                     | ✅   |
+| [第8章 系统全貌](docs/part2/chapter8/index.md)             | 统一智能体循环、双执行模式、四大机制协同                      | ✅   |
 | [第9章 最小原子工具集](docs/part2/chapter9/index.md)       | 9 个原子工具覆盖五大能力类别，Token 消耗仅 Claude Code 的 35% | ✅   |
 | [第10章 分层记忆架构](docs/part2/chapter10/index.md)       | 四层记忆（L1 索引→L2 事实→L3 SOP→L4 归档）与按需加载策略   | ✅   |
 | [第11章 上下文截断与压缩](docs/part2/chapter11/index.md)   | 四级压缩流水线，将上下文控制在 30k Token 以内                 | ✅   |
@@ -76,7 +76,7 @@
 
 | 章节名                                                      | 简介                                                         | 状态 |
 | ----------------------------------------------------------- | ------------------------------------------------------------ | ---- |
-| [Case 1：自动在社交软件上发消息](docs/part3/chapter14/index.md) | 激活窗口→搜索联系人→验证会话→发送文字/图片/文件→验证结果的五步流程 | ✅   |
+| [Case 1：自动在社交软件上发消息 / 图片 / 文件](docs/part3/chapter14/index.md) | 激活窗口→搜索联系人→验证会话→发送文字/图片/文件→验证结果的五步流程 | ✅   |
 | [Case 2：登录态围观热榜 + 礼貌评论](docs/part3/chapter15/index.md) | 借登录态浏览器抓 B 站热榜首条（含 Top20 评论 + 弹幕样本），蒸馏 300 字总结，起草 3 条候选评论给用户审稿后发出；含 ask_user 双确认 + rapid_ocr 双验证 | ✅   |
 | [Case 3：自我探寻 · 全网社交画像](docs/part3/chapter16/index.md) | 一句"帮我做个性格分析"自动探测已登录平台、抓公开发文、JSON-mode 蒸馏 → 输出「快速版 MD + 深度版 HTML」双产物；含脱敏脚本 + frontend-design 反 AI slop | ✅   |
 | [Case 4：登录态视频离线 · 飞机上看一部番](docs/part3/chapter17/index.md) | 借 B 站登录态拿 12 集 DASH 流主备 URL，双层 ThreadPool 并发下载 + ffmpeg `-c copy` 合流；触类旁通到 YouTube 私有 playlist / 内部录像 | ✅   |

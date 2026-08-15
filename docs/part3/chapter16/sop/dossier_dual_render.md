@@ -85,7 +85,7 @@ html = TPL.format(
 open("dossier_deep.html","w",encoding="utf-8").write(html)
 ```
 
-> 模板见 case2 `assets/dossier_demo_reference.html`，可作为 stub 直接改。
+> 模板见 `assets/dossier_deep_demo.html`，可作为 stub 直接改。
 
 ---
 

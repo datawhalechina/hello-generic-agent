@@ -37,7 +37,7 @@ ask_user N 选 1 → 二次确认 →（用户决定）发送
 4. **弹幕走 XML 接口**：`/x/v1/dm/list.so?oid={cid}` 返回 `<d p="t,...">text</d>` XML，不要去找 protobuf API（被 wbi 锁）。本案实际可见弹幕 305 条，按要求保留 30+ 条样本即可，不要全拉。
 5. **评论可能被付费墙拦**：B 站「全组大红包包月充电」/ 知乎付费专栏 / 小红书「私密笔记」会让评论框 `disabled`，对应 `control.input_disable=true`。**起草前先检查这个字段**——不然写完三条草稿才发现发不出，浪费用户时间。
 6. **summary 不要堆数据**：第一版让模型抓全部评论 + 全部弹幕，结果输出变成 1500 字流水账。改成「Top20 + 30 条采样 + 显式聚类」喂给模型后，输出从 1500 字压到 300 字「钩子 + 三段式」。**summary 是"够你聊一句"，不是数据集**。
-7. **发送前必须 ask_user 两次**：① 三选一选哪条 ② 二次确认"最终发送『xxx』，确认？"。任何一次"否 / 都不发"立即收尾。**不能把"重试 3 次"当作"用户没拒绝"** —— 详 `skills/human_in_loop.md`。
+7. **发送前必须 ask_user 两次**：① 三选一选哪条 ② 二次确认"最终发送『xxx』，确认？"。任何一次"否 / 都不发"立即收尾。**不能把"重试 3 次"当作"用户没拒绝"** —— 详 `sop/human_in_loop.md`。
 8. **OCR 验证用 rapid_ocr**：发送后双验证之一是「截图评论区 + OCR 是否含刚发关键词」。GA 内置走 `memory/ocr_utils.py` 的 `ocr_image()` —— 后端是 `rapidocr_onnxruntime`，1s/次 + 中英文都准。**不要用 vision API**——OCR 够准，又快又免费。
 9. **不要写 cron**：本 case 是「我刷热榜」一次性任务。挂 cron 会触发风控（同 IP 高频读 popular API + 评论），且评论质量随心情，机器写的不是好评论。
 10. **触类旁通时按平台改 step 2**：把第 2 步的 popular API 换成 `zhihu/api/v3/feed/topstory/recommend` / X 的 `HomeTimeline.json` / 小红书的 `/api/sns/web/v1/explore/feed_v2`，**其余 step 几乎不用改**。
